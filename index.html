@@ -1,0 +1,598 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAYATRI INTEGRATED FARM | Circular Agriculture Model</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        farm: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Background Overlay */
+        .hero-bg {
+            background: linear-gradient(rgba(20, 83, 45, 0.8), rgba(20, 83, 45, 0.6)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none"><rect width="100" height="100" fill="%23166534"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 bg-transparent text-white">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 text-2xl font-bold tracking-tighter">
+                <i data-lucide="leaf" class="text-farm-400"></i>
+                <span>GAYATRI <span class="font-light">FARM</span></span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-8 font-medium text-sm tracking-wider">
+                <a href="#about" class="hover:text-farm-300 transition-colors">About Us</a>
+                <a href="#model" class="hover:text-farm-300 transition-colors">Circular Model</a>
+                <a href="#activities" class="hover:text-farm-300 transition-colors">Activities</a>
+                <a href="#impact" class="hover:text-farm-300 transition-colors">Our Impact</a>
+            </div>
+
+            <a href="#contact" class="hidden md:inline-block bg-farm-500 hover:bg-farm-400 text-white px-6 py-2 rounded-full font-bold transition-all transform hover:scale-105 shadow-lg">
+                Contact Us
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 focus:outline-none">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white text-gray-800 shadow-xl border-t border-gray-100 flex-col py-4 px-6 gap-4 font-medium">
+            <a href="#about" class="mobile-link py-2 border-b border-gray-100">About Us</a>
+            <a href="#model" class="mobile-link py-2 border-b border-gray-100">Circular Model</a>
+            <a href="#activities" class="mobile-link py-2 border-b border-gray-100">Activities</a>
+            <a href="#impact" class="mobile-link py-2 border-b border-gray-100">Our Impact</a>
+            <a href="#contact" class="mobile-link py-2 text-farm-600 font-bold">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center hero-bg text-white px-6">
+        <div class="absolute inset-0 bg-black/30"></div>
+        <div class="relative z-10 max-w-4xl mx-auto text-center mt-20 fade-in-up">
+            <span class="inline-block py-1 px-3 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-sm font-semibold tracking-widest mb-6">
+                SUSTAINABLE AGRICULTURE
+            </span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Living in Harmony with Nature, <br />
+                <span class="text-farm-400">A Fully Circular</span> Ecosystem
+            </h1>
+            <p class="text-lg md:text-2xl mb-10 text-gray-200 font-light max-w-2xl mx-auto">
+                Transforming waste into resources and enriching the earth. Gayatri Integrated Farm is establishing the standard for next-generation agriculture.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#model" class="bg-farm-500 hover:bg-farm-400 text-white px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:-translate-y-1 shadow-lg flex items-center justify-center gap-2">
+                    View Circular Model <i data-lucide="arrow-down-circle" class="w-5 h-5"></i>
+                </a>
+                <a href="#about" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg transition-all flex items-center justify-center">
+                    Our Vision
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-white/70"></i>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-up">
+                    <h2 class="text-farm-600 font-bold tracking-widest text-sm mb-2">ABOUT US</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold mb-6 text-gray-900 leading-tight">Zero Waste.<br/>Maximum Output.</h3>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        Gayatri Integrated Farm is more than just a farm. We have built a **fully circular ecosystem** where the "waste" generated from one activity becomes the "resource" for another.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        By integrating dairy farming, organic agriculture, biogas generation, and aquaculture, we drastically reduce external input costs while minimizing our environmental footprint and producing high-quality, nutritious food.
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-4 text-gray-800 font-medium">
+                            <div class="bg-farm-100 p-2 rounded-full text-farm-600">
+                                <i data-lucide="check"></i>
+                            </div>
+                            100% Free of Chemical Fertilizers & Pesticides
+                        </li>
+                        <li class="flex items-center gap-4 text-gray-800 font-medium">
+                            <div class="bg-farm-100 p-2 rounded-full text-farm-600">
+                                <i data-lucide="check"></i>
+                            </div>
+                            Self-Sufficient Power via Renewable Energy
+                        </li>
+                        <li class="flex items-center gap-4 text-gray-800 font-medium">
+                            <div class="bg-farm-100 p-2 rounded-full text-farm-600">
+                                <i data-lucide="check"></i>
+                            </div>
+                            Local Job Creation & Technology Transfer
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="relative fade-in-up delay-200">
+                    <!-- Placeholder for Farm Image -->
+                    <div class="aspect-square bg-gradient-to-br from-farm-200 to-farm-400 rounded-3xl shadow-2xl overflow-hidden flex items-center justify-center relative">
+                        <div class="absolute inset-0 bg-black/10"></div>
+                        <div class="text-center text-farm-900 z-10 flex flex-col items-center">
+                            <i data-lucide="image" class="w-16 h-16 mb-4 opacity-50"></i>
+                            <span class="font-bold text-xl bg-white/50 px-4 py-2 rounded-lg backdrop-blur-sm">[Beautiful Farm Landscape Image]</span>
+                        </div>
+                    </div>
+                    <!-- Floating stat card -->
+                    <div class="absolute -bottom-8 -left-8 bg-white p-6 rounded-2xl shadow-xl border border-gray-100 hidden md:block">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-amber-100 p-4 rounded-full text-amber-600">
+                                <i data-lucide="sun" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 font-bold">Energy Independence</p>
+                                <p class="text-3xl font-black text-gray-900">100<span class="text-xl">%</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Circular Model Section -->
+    <section id="model" class="py-24 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-farm-600 font-bold tracking-widest text-sm mb-2">THE CIRCULAR MODEL</h2>
+                <h3 class="text-3xl md:text-5xl font-bold text-gray-900">The Cycle of Life</h3>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">All elements are interconnected, forming a highly efficient, zero-waste ecosystem.</p>
+            </div>
+
+            <!-- Desktop Circular Diagram (Hidden on Mobile) -->
+            <div class="hidden lg:flex relative w-full max-w-4xl mx-auto aspect-square items-center justify-center fade-in-up">
+                
+                <!-- Central Element -->
+                <div class="relative z-20 w-48 h-48 bg-white rounded-full shadow-2xl flex flex-col items-center justify-center border-4 border-farm-100">
+                    <i data-lucide="recycle" class="w-12 h-12 text-farm-500 mb-2"></i>
+                    <span class="font-bold text-gray-800">Zero Waste</span>
+                    <span class="text-xs text-gray-500">Fully Circular</span>
+                </div>
+
+                <!-- Connecting Lines (SVG) -->
+                <svg class="absolute inset-0 w-full h-full z-10" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="35" fill="none" stroke="#e5e7eb" stroke-width="2" stroke-dasharray="4 4" class="animate-[spin_60s_linear_infinite]" />
+                </svg>
+
+                <!-- Node 1: Dairy (Top) -->
+                <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-4 z-20 flex flex-col items-center group cursor-default">
+                    <div class="w-28 h-28 bg-white rounded-full shadow-xl flex flex-col items-center justify-center border-4 border-orange-100 group-hover:scale-110 transition-transform">
+                        <i data-lucide="milk" class="w-10 h-10 text-orange-500 mb-1"></i>
+                        <span class="font-bold text-sm">Dairy</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg shadow-lg absolute top-full mt-2 w-48 text-center text-sm hidden group-hover:block text-gray-600 border border-gray-100">
+                        Cow dung goes to the biogas plant.<br/>Milk is sold as a premium product.
+                    </div>
+                </div>
+
+                <!-- Node 2: Biogas (Right) -->
+                <div class="absolute top-1/2 right-0 transform translate-x-4 -translate-y-1/2 z-20 flex flex-col items-center group cursor-default">
+                    <div class="w-28 h-28 bg-white rounded-full shadow-xl flex flex-col items-center justify-center border-4 border-amber-100 group-hover:scale-110 transition-transform">
+                        <i data-lucide="flame" class="w-10 h-10 text-amber-500 mb-1"></i>
+                        <span class="font-bold text-sm">Biogas</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg shadow-lg absolute right-full mr-2 top-1/2 -translate-y-1/2 w-48 text-center text-sm hidden group-hover:block text-gray-600 border border-gray-100">
+                        Methane gas powers the farm.<br/>The residue (slurry) becomes high-quality fertilizer.
+                    </div>
+                </div>
+
+                <!-- Node 3: Agriculture (Bottom) -->
+                <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-4 z-20 flex flex-col items-center group cursor-default">
+                    <div class="bg-white p-3 rounded-lg shadow-lg absolute bottom-full mb-2 w-48 text-center text-sm hidden group-hover:block text-gray-600 border border-gray-100">
+                        Organic crops are grown using slurry.<br/>Crop residues become nutritious cattle feed.
+                    </div>
+                    <div class="w-28 h-28 bg-white rounded-full shadow-xl flex flex-col items-center justify-center border-4 border-farm-100 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sprout" class="w-10 h-10 text-farm-500 mb-1"></i>
+                        <span class="font-bold text-sm">Organic Farming</span>
+                    </div>
+                </div>
+
+                <!-- Node 4: Water/Fish (Left) -->
+                <div class="absolute top-1/2 left-0 transform -translate-x-4 -translate-y-1/2 z-20 flex flex-col items-center group cursor-default">
+                    <div class="bg-white p-3 rounded-lg shadow-lg absolute left-full ml-2 top-1/2 -translate-y-1/2 w-48 text-center text-sm hidden group-hover:block text-gray-600 border border-gray-100">
+                        Aquaculture in rainwater-fed ponds.<br/>Nutrient-rich water is used for field irrigation.
+                    </div>
+                    <div class="w-28 h-28 bg-white rounded-full shadow-xl flex flex-col items-center justify-center border-4 border-blue-100 group-hover:scale-110 transition-transform">
+                        <i data-lucide="droplets" class="w-10 h-10 text-blue-500 mb-1"></i>
+                        <span class="font-bold text-sm">Water & Fishery</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Circular Model Grid -->
+            <div class="lg:hidden grid gap-6 fade-in-up">
+                <div class="bg-white p-6 rounded-2xl shadow-md flex items-start gap-4 border-l-4 border-orange-400">
+                    <div class="bg-orange-50 p-3 rounded-full"><i data-lucide="milk" class="text-orange-500 w-8 h-8"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-1">1. Dairy Farming</h4>
+                        <p class="text-gray-600 text-sm">Producing A2 milk. Cow dung is collected and sent directly to the biogas plant.</p>
+                    </div>
+                </div>
+                <div class="flex justify-center text-gray-300"><i data-lucide="arrow-down"></i></div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-md flex items-start gap-4 border-l-4 border-amber-400">
+                    <div class="bg-amber-50 p-3 rounded-full"><i data-lucide="flame" class="text-amber-500 w-8 h-8"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-1">2. Biogas Energy</h4>
+                        <p class="text-gray-600 text-sm">Extracting gas from dung for electricity and cooking. The leftover slurry (liquid fertilizer) is sent to the fields.</p>
+                    </div>
+                </div>
+                <div class="flex justify-center text-gray-300"><i data-lucide="arrow-down"></i></div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md flex items-start gap-4 border-l-4 border-farm-400">
+                    <div class="bg-farm-50 p-3 rounded-full"><i data-lucide="sprout" class="text-farm-500 w-8 h-8"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xl mb-1">3. Organic Agriculture</h4>
+                        <p class="text-gray-600 text-sm">Growing chemical-free vegetables using the slurry as fertilizer. Post-harvest plant residues return to the cowshed as fodder.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Activities/Components Section -->
+    <section id="activities" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-farm-600 font-bold tracking-widest text-sm mb-2">OUR ACTIVITIES</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">Core Operations</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Activity 1 -->
+                <div class="bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group fade-in-up">
+                    <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="milk" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-gray-900">Traditional A2 Dairy</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Raising indigenous cattle through natural grazing. We produce highly nutritious, easy-to-digest A2 milk, along with premium cultured ghee and yogurt.
+                    </p>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group fade-in-up delay-100">
+                    <div class="w-16 h-16 bg-farm-100 text-farm-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="leaf" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-gray-900">Organic Multi-Cropping</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Cultivating seasonal vegetables, fruits, and herbs using zero chemical inputs. We rely entirely on homemade vermicompost and nutrient-rich biogas slurry.
+                    </p>
+                </div>
+
+                <!-- Activity 3 -->
+                <div class="bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group fade-in-up delay-200">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="fish" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-gray-900">Aquaculture & Water Management</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Freshwater fish farming in rainwater-harvesting ponds. The nutrient-dense water containing fish waste is supplied directly to our crops via drip irrigation.
+                    </p>
+                </div>
+
+                <!-- Activity 4 -->
+                <div class="bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group fade-in-up">
+                    <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="sun" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-gray-900">Renewable Energy</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        By utilizing a cow dung biogas plant and solar panels installed across the farm, we generate 100% of the electricity and cooking fuel needed for our operations.
+                    </p>
+                </div>
+
+                <!-- Activity 5 -->
+                <div class="bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group fade-in-up delay-100">
+                    <div class="w-16 h-16 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="package-search" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-gray-900">Value Addition & Processing</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        To minimize food waste and boost profitability, we process fresh harvests into high-quality jams, pickles, and dried herbs, selling them directly to consumers.
+                    </p>
+                </div>
+
+                <!-- Activity 6 -->
+                <div class="bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group fade-in-up delay-200">
+                    <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="tent" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-gray-900">Agrotourism & Education</h4>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        We invite urban residents for farm stays and hands-on workshops. By interacting directly with the soil, guests learn about the vital connection between food and the environment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact & Stats Section -->
+    <section id="impact" class="py-24 px-6 bg-farm-900 text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="leaf-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                        <path d="M50 20 Q70 5 90 20 Q105 40 90 60 Q70 80 50 100 Q30 80 10 60 Q-5 40 10 20 Q30 5 50 20 Z" fill="currentColor" transform="scale(0.5)"/>
+                    </pattern>
+                </defs>
+                <rect x="0" y="0" width="100%" height="100%" fill="url(#leaf-pattern)" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-up">
+                    <h2 class="text-farm-400 font-bold tracking-widest text-sm mb-2">OUR IMPACT</h2>
+                    <h3 class="text-3xl md:text-5xl font-bold mb-8 leading-tight">Proving the Balance of <br/>Environment & Economy</h3>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                        Sustainable agriculture must be economically viable to succeed long-term. By implementing a fully integrated circular system, we have successfully reduced our reliance on costly external inputs.
+                    </p>
+                    
+                    <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20">
+                        <h4 class="font-bold text-xl mb-4 text-white">Farm Input Cost Comparison</h4>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between text-sm mb-1 text-gray-300">
+                                <span>Traditional Farming (Purchasing feed & fertilizer)</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="w-full bg-black/30 rounded-full h-3">
+                                <div class="bg-gray-400 h-3 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-farm-300 font-bold">Gayatri Farm (Self-sufficient model)</span>
+                                <span class="text-farm-300 font-bold">-40% Reduced Cost</span>
+                            </div>
+                            <div class="w-full bg-black/30 rounded-full h-3">
+                                <div class="bg-farm-400 h-3 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6 fade-in-up delay-200">
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl text-center backdrop-blur-sm hover:bg-white/10 transition-colors">
+                        <div class="text-4xl md:text-5xl font-black text-farm-300 mb-2">0<span class="text-2xl">%</span></div>
+                        <div class="text-gray-300 font-medium">Chemical Fertilizers</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl text-center backdrop-blur-sm hover:bg-white/10 transition-colors">
+                        <div class="text-4xl md:text-5xl font-black text-amber-300 mb-2">100<span class="text-2xl">%</span></div>
+                        <div class="text-gray-300 font-medium">Power Independence</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl text-center backdrop-blur-sm hover:bg-white/10 transition-colors">
+                        <div class="text-4xl md:text-5xl font-black text-blue-300 mb-2">3<span class="text-2xl">x</span></div>
+                        <div class="text-gray-300 font-medium">Revenue Streams</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-8 rounded-3xl text-center backdrop-blur-sm hover:bg-white/10 transition-colors">
+                        <div class="text-4xl md:text-5xl font-black text-orange-300 mb-2">20<span class="text-2xl">+</span></div>
+                        <div class="text-gray-300 font-medium">Local Jobs Created</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Call to Action -->
+    <section id="contact" class="py-24 px-6 bg-farm-50 relative">
+        <div class="max-w-4xl mx-auto text-center fade-in-up">
+            <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6">Shaping the Future of Agriculture.</h2>
+            <p class="text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
+                Feel free to reach out to us regarding farm tours, organic product purchases, or consultations on setting up a sustainable agricultural system.
+            </p>
+            
+            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 text-left grid md:grid-cols-2 gap-12 border border-gray-100">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6 border-b pb-4">Contact Information</h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <div class="bg-farm-100 p-3 rounded-full text-farm-600 shrink-0">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Location</p>
+                                <p class="text-gray-600 mt-1">123 Green Valley Road,<br>Eco District, State 12345<br>Gayatri Integrated Farm</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="bg-farm-100 p-3 rounded-full text-farm-600 shrink-0">
+                                <i data-lucide="mail"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Email Address</p>
+                                <p class="text-gray-600 mt-1">hello@gayatrifarm.example.com</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="bg-farm-100 p-3 rounded-full text-farm-600 shrink-0">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Phone Number</p>
+                                <p class="text-gray-600 mt-1">+1 (555) 123-4567<br><span class="text-sm">(Mon-Fri: 9:00 AM - 5:00 PM)</span></p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-2xl flex flex-col justify-center text-center">
+                    <i data-lucide="calendar-heart" class="w-16 h-16 text-farm-400 mx-auto mb-4"></i>
+                    <h4 class="font-bold text-xl mb-2 text-gray-900">Farm Tours & Experiences</h4>
+                    <p class="text-gray-600 text-sm mb-6">
+                        We host immersive weekend tours where you can learn about circular agriculture hands-on. Perfect for families, students, and eco-enthusiasts.
+                    </p>
+                    <button class="w-full bg-farm-600 hover:bg-farm-700 text-white font-bold py-3 px-6 rounded-xl transition-colors">
+                        Book a Tour
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 px-6 text-center">
+        <div class="max-w-7xl mx-auto flex flex-col items-center">
+            <div class="flex items-center gap-2 text-2xl font-bold tracking-tighter text-white mb-6">
+                <i data-lucide="leaf" class="text-farm-400"></i>
+                <span>GAYATRI <span class="font-light">FARM</span></span>
+            </div>
+            
+            <div class="flex gap-6 mb-8">
+                <a href="#" class="hover:text-white transition-colors"><i data-lucide="instagram"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i data-lucide="facebook"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i data-lucide="twitter"></i></a>
+            </div>
+            
+            <div class="text-sm font-light">
+                <p>&copy; 2026 Gayatri Integrated Farm. All rights reserved.</p>
+                <p class="mt-2">Designed for a Sustainable Future.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md', 'text-gray-800');
+                navbar.classList.remove('bg-transparent', 'text-white');
+            } else {
+                navbar.classList.add('bg-transparent', 'text-white');
+                navbar.classList.remove('bg-white', 'shadow-md', 'text-gray-800');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            // Ensure navbar has background when menu is open
+            if (!navbar.classList.contains('bg-white')) {
+                navbar.classList.add('bg-white', 'shadow-md', 'text-gray-800');
+                navbar.classList.remove('bg-transparent', 'text-white');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // Intersection Observer for Fade-In Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Run animation only once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(element => {
+            observer.observe(element);
+        });
+        
+        // Trigger initial check for elements already in viewport
+        setTimeout(() => {
+            document.querySelectorAll('.fade-in-up').forEach(element => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    element.classList.add('visible');
+                }
+            });
+        }, 100);
+    </script>
+</body>
+</html>
